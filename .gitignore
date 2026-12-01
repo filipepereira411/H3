@@ -1,0 +1,4 @@
+/deploy-h3/
+/deploy-kiosk/
+.vercel/
+.env*

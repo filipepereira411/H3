@@ -3,33 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quiosque Multi-Marca | MacFilipe & h3</title>
+  <meta name="theme-color" content="#111111">
+  <title>Quiosque Multi-Marca | MacFilipe &amp; h3</title>
   <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
-    body { background: #111; color: white; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-    h1 { font-size: 2.8rem; margin-bottom: 10px; }
-    p { color: #aaa; font-size: 1.2rem; margin-bottom: 40px; }
-    .brands { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; }
-    .brand-card { width: 280px; height: 320px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: white; font-size: 2rem; font-weight: bold; transition: transform 0.25s, box-shadow 0.25s; }
-    .brand-card:hover { transform: scale(1.05); }
-    .mac { background: linear-gradient(135deg, #da291c, #ffc72c); box-shadow: 0 10px 30px rgba(218, 41, 28, 0.4); }
-    .h3 { background: linear-gradient(135deg, #b71c1c, #212121); box-shadow: 0 10px 30px rgba(183, 28, 28, 0.4); border: 2px solid #d32f2f; }
-    .brand-card span { font-size: 1rem; font-weight: normal; margin-top: 10px; opacity: 0.9; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; color: #fff; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at 15% 10%, #2a1414 0, transparent 42%),
+                  radial-gradient(circle at 85% 90%, #1a2233 0, transparent 45%),
+                  #0e0d0c;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 28px 18px; overflow-x: hidden;
+    }
+    a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible { outline: 3px solid #fbc02d; outline-offset: 4px; }
+    .top { position: absolute; top: 22px; left: 26px; font-size: .82rem; font-weight: 700; letter-spacing: 2px; color: #8e8781; text-transform: uppercase; }
+    h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin: 0; letter-spacing: -1.6px; }
+    .subtitle { color: #a8a19b; font-size: clamp(1rem, 2.4vw, 1.25rem); margin: 12px 0 40px; }
+    .brands { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 980px; }
+    .brand-card {
+      width: min(290px, 100%); min-height: 330px; border-radius: 24px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      text-decoration: none; color: #fff; padding: 26px;
+      transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .brand-card:hover { transform: translateY(-8px) scale(1.02); filter: brightness(1.06); }
+    .brand-card:active { transform: scale(.98); }
+    .mac { background: linear-gradient(145deg, #da291c, #f2a51c); box-shadow: 0 18px 44px rgba(218,41,28,.3); }
+    .h3 { background: linear-gradient(145deg, #9e1414, #242424); box-shadow: 0 18px 44px rgba(158,20,20,.35); }
+    .pap { background: linear-gradient(145deg, #12559a, #10202f); box-shadow: 0 18px 44px rgba(18,85,154,.3); }
+    .icon { width: 76px; height: 76px; border-radius: 22px; background: rgba(255,255,255,.16); display: grid; place-items: center; font-size: 36px; font-weight: 800; letter-spacing: -2px; }
+    .name { font-size: 2rem; font-weight: 800; letter-spacing: -1px; }
+    .desc { font-size: .9rem; opacity: .92; line-height: 1.4; }
+    .arrow { margin-top: 10px; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; opacity: .8; }
+    footer { position: absolute; bottom: 20px; color: #6f6863; font-size: .78rem; }
+    @media (max-width: 600px) {
+      .top { position: static; margin-bottom: 18px; }
+      footer { position: static; margin-top: 26px; }
+      .brand-card { min-height: 230px; }
+    }
   </style>
 </head>
 <body>
+  <div class="top">Quiosque · Escolhe o restaurante</div>
   <h1>Bem-vindo ao Quiosque</h1>
-  <p>Toque no restaurante onde pretende fazer o seu pedido</p>
+  <p class="subtitle">Toca no restaurante onde pretendes fazer o pedido</p>
 
   <div class="brands">
-    <a href="/MacFilipe.html" class="brand-card mac">
-      MacFilipe
-      <span>Hambúrgueres & Menus Clássicos</span>
+    <a href="https://macfilipe.vercel.app/" class="brand-card mac" rel="noopener">
+      <span class="icon" aria-hidden="true">M</span>
+      <span class="name">MacFilipe</span>
+      <span class="desc">Hambúrgueres &amp; menus clássicos</span>
+      <span class="arrow">Abrir menu →</span>
     </a>
     <a href="/h3.html" class="brand-card h3">
-      h3
-      <span>New Hamburgology • Pratos Gourmet</span>
+      <span class="icon" aria-hidden="true">h3</span>
+      <span class="name">h3</span>
+      <span class="desc">New Hamburgology · pratos gourmet</span>
+      <span class="arrow">Abrir menu →</span>
+    </a>
+    <a href="https://camara-pap.vercel.app/" class="brand-card pap" rel="noopener">
+      <span class="icon" aria-hidden="true">📷</span>
+      <span class="name">FilipeCams</span>
+      <span class="desc">Fotos e vídeos do projeto PAP</span>
+      <span class="arrow">Abrir app ↗</span>
     </a>
   </div>
+
+  <footer>MacFilipe · h3 · FilipeCams</footer>
 </body>
 </html>

@@ -3,136 +3,360 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>h3 - Quiosque Digital | MacFilipe</title>
+  <meta name="theme-color" content="#b71c1c">
+  <title>h3 • New Hamburgology | Quiosque Digital</title>
   <style>
     :root {
-      --primary: #d32f2f;
-      --dark: #1a1a1a;
-      --light: #f5f5f5;
-      --accent: #fbc02d;
+      --red: #d32f2f;
+      --red-dark: #8e0000;
+      --ink: #1c1917;
+      --muted: #78716c;
+      --paper: #faf7f2;
+      --gold: #fbc02d;
+      --line: rgba(28,25,23,.09);
+      --radius: 18px;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
-    body { display: flex; height: 100vh; background-color: var(--light); overflow: hidden; }
-    
-    /* Menu Principal */
-    .menu-container { flex: 3; padding: 20px; overflow-y: auto; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 3px solid var(--primary); padding-bottom: 10px; }
-    header h1 { color: var(--primary); font-size: 2.2rem; letter-spacing: -1px; }
-    .nav-links a { text-decoration: none; background: var(--dark); color: white; padding: 8px 15px; border-radius: 6px; margin-left: 10px; font-weight: bold; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      overflow: hidden;
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
-    .card { background: white; border-radius: 12px; padding: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); text-align: center; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s; }
-    .card:hover { transform: translateY(-4px); }
-    .card h3 { color: var(--dark); margin-bottom: 8px; }
-    .card p { color: #666; font-size: 0.9rem; margin-bottom: 15px; }
-    .price { font-size: 1.3rem; font-weight: bold; color: var(--primary); margin-bottom: 12px; }
-    .btn-add { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
-    .btn-add:active { background: #b71c1c; }
+    /* ---- Estrutura ---- */
+    .app { display: flex; height: 100dvh; }
+    .menu { flex: 3 1 0; min-width: 0; padding: 22px clamp(16px,3vw,36px) 32px; overflow-y: auto; }
+    .cart {
+      flex: 1 1 330px;
+      min-width: 310px;
+      max-width: 430px;
+      background: linear-gradient(165deg, #24201e, #141211);
+      color: #fff;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 40px rgba(0,0,0,.18);
+    }
 
-    /* Carrinho Lateral */
-    .cart-container { flex: 1; background: var(--dark); color: white; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; min-width: 300px; }
-    .cart-items { flex: 1; overflow-y: auto; margin: 15px 0; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #333; }
-    .cart-total { font-size: 1.5rem; font-weight: bold; display: flex; justify-content: space-between; padding-top: 15px; border-top: 2px solid #444; }
-    .btn-checkout { background: var(--accent); color: var(--dark); border: none; padding: 16px; border-radius: 8px; font-size: 1.2rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+    /* ---- Cabeçalho ---- */
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      width: 52px; height: 52px; border-radius: 15px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff; font-size: 27px; font-weight: 800; letter-spacing: -2px;
+      display: grid; place-items: center;
+      box-shadow: 0 8px 20px rgba(179,28,28,.28);
+    }
+    .brand h1 { font-size: clamp(1.5rem,3vw,2.1rem); line-height: 1; margin: 0; letter-spacing: -.8px; }
+    .brand h1 span { color: var(--red); }
+    .brand p { margin: 5px 0 0; font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1.6px; font-weight: 700; }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav a {
+      text-decoration: none; font-size: .82rem; font-weight: 700;
+      color: var(--ink); background: #fff; border: 1px solid var(--line);
+      padding: 10px 14px; border-radius: 999px; transition: transform .15s, box-shadow .15s;
+    }
+    .nav a:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+
+    /* ---- Filtros ---- */
+    .filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--line); background: #fff; color: var(--muted);
+      padding: 9px 16px; border-radius: 999px; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer;
+    }
+    .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    /* ---- Menu ---- */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px,1fr)); gap: 16px; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 4px 14px rgba(28,25,23,.05);
+      transition: transform .18s, box-shadow .18s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(28,25,23,.1); }
+    .emoji {
+      width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+      font-size: 25px; background: linear-gradient(135deg, #fff1f0, #ffe9d6);
+    }
+    .card h2 { font-size: 1.02rem; margin: 0; }
+    .card p { margin: 0; color: var(--muted); font-size: .83rem; line-height: 1.45; flex: 1; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .price { font-size: 1.22rem; font-weight: 800; color: var(--red); font-variant-numeric: tabular-nums; }
+    .add {
+      border: 0; border-radius: 12px; padding: 11px 15px; cursor: pointer;
+      background: var(--red); color: #fff; font: inherit; font-weight: 800; font-size: .88rem;
+      transition: background .15s, transform .12s;
+    }
+    .add:hover { background: #b71c1c; }
+    .add:active { transform: scale(.95); }
+
+    /* ---- Carrinho ---- */
+    .cart h2 { font-size: 1.3rem; margin: 0 0 4px; }
+    .cart .hint { color: #9a938e; font-size: .78rem; }
+    .items { flex: 1; overflow-y: auto; margin: 18px -6px 12px; padding: 0 6px; }
+    .empty { color: #8b837d; font-size: .9rem; text-align: center; padding: 36px 10px; line-height: 1.5; }
+    .line { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.09); }
+    .line .name { flex: 1; font-size: .9rem; font-weight: 600; line-height: 1.25; }
+    .line .name small { display: block; color: #9a938e; font-size: .74rem; font-weight: 500; margin-top: 2px; }
+    .qty { display: flex; align-items: center; gap: 4px; background: rgba(255,255,255,.07); border-radius: 10px; padding: 3px; }
+    .qty button { width: 27px; height: 27px; border: 0; border-radius: 8px; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; font-weight: 800; line-height: 1; }
+    .qty button:hover { background: rgba(255,255,255,.2); }
+    .qty span { min-width: 18px; text-align: center; font-size: .85rem; font-variant-numeric: tabular-nums; }
+    .remove { border: 0; background: transparent; color: #ff8a80; cursor: pointer; font-size: 1rem; padding: 4px; }
+    .total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 14px; border-top: 2px solid rgba(255,255,255,.14); }
+    .total span { color: #b8b0aa; font-size: .9rem; }
+    .total strong { font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+    .checkout {
+      width: 100%; margin-top: 16px; border: 0; border-radius: 14px; padding: 16px;
+      background: var(--gold); color: #241c00; font: inherit; font-size: 1.03rem; font-weight: 800; cursor: pointer;
+      transition: transform .12s, filter .15s;
+    }
+    .checkout:hover { filter: brightness(1.06); }
+    .checkout:active { transform: scale(.98); }
+    .checkout:disabled { opacity: .4; cursor: not-allowed; }
+
+    /* ---- Confirmação ---- */
+    .overlay {
+      position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center;
+      padding: 20px; background: rgba(12,10,9,.72); backdrop-filter: blur(5px);
+    }
+    .overlay.on { display: flex; }
+    .receipt {
+      background: #fff; color: var(--ink); border-radius: 22px; padding: 28px;
+      width: min(430px,100%); box-shadow: 0 24px 70px rgba(0,0,0,.35); text-align: center;
+      max-height: 90dvh; overflow-y: auto;
+    }
+    .receipt .tick { font-size: 46px; }
+    .receipt h3 { margin: 6px 0 4px; font-size: 1.4rem; }
+    .receipt p { color: var(--muted); font-size: .9rem; }
+    .code {
+      margin: 18px 0; padding: 18px; border: 2px dashed var(--red); border-radius: 14px;
+      font-size: 2.2rem; font-weight: 800; letter-spacing: 2px; color: var(--red);
+    }
+    .summary { text-align: left; font-size: .87rem; margin: 0 0 18px; }
+    .summary div { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--line); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .actions button { flex: 1; min-width: 120px; border-radius: 12px; padding: 13px; font: inherit; font-weight: 700; cursor: pointer; }
+    .primary { border: 0; background: var(--red); color: #fff; }
+    .ghost { border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; transform: translate(-50%,20px); z-index: 30;
+      background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-size: .87rem;
+      opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+    }
+    .toast.on { opacity: 1; transform: translate(-50%,0); }
+
+    @media (max-width: 860px) {
+      body { overflow: auto; }
+      .app { flex-direction: column; height: auto; min-height: 100dvh; }
+      .menu { padding-bottom: 8px; }
+      .cart { flex: none; min-width: 0; max-width: none; position: sticky; bottom: 0; max-height: 48dvh; }
+      .items { max-height: 22dvh; }
+    }
+    @media print {
+      .menu, .nav, .actions, .toast { display: none !important; }
+      .overlay { position: static; display: flex; background: #fff; }
+      .receipt { box-shadow: none; }
+    }
   </style>
 </head>
 <body>
+  <div class="app">
+    <main class="menu">
+      <header>
+        <div class="brand">
+          <div class="brand-mark">h3</div>
+          <div>
+            <h1><span>h3</span> • New Hamburgology</h1>
+            <p>Quiosque digital</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="/kiosk.html">← Quiosque</a>
+          <a href="https://macfilipe.vercel.app/" target="_blank" rel="noopener">MacFilipe ↗</a>
+        </nav>
+      </header>
 
-  <div class="menu-container">
-    <header>
-      <h1>h3 • New Hamburgology</h1>
-      <div class="nav-links">
-        <a href="/kiosk.html">Voltar ao Quiosque Geral</a>
-        <a href="/MacFilipe.html">MacFilipe</a>
+      <div class="filters" id="filters" aria-label="Filtrar menu"></div>
+      <div class="grid" id="grid"></div>
+    </main>
+
+    <aside class="cart" aria-label="Pedido atual">
+      <div>
+        <h2>O teu pedido</h2>
+        <div class="hint">Toca em “Adicionar” para começar.</div>
       </div>
-    </header>
-
-    <div class="grid" id="menu-grid"></div>
+      <div class="items" id="items"></div>
+      <div>
+        <div class="total"><span>Total</span><strong id="total">0,00 €</strong></div>
+        <button class="checkout" id="checkout" disabled>Finalizar pedido</button>
+      </div>
+    </aside>
   </div>
 
-  <div class="cart-container">
-    <h2>O Teu Pedido</h2>
-    <div class="cart-items" id="cart-items">
-      <p style="color: #888;">Ainda não adicionaste nenhum menu.</p>
-    </div>
-    <div>
-      <div class="cart-total">
-        <span>Total:</span>
-        <span id="total-price">0.00 €</span>
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+    <div class="receipt">
+      <div class="tick">✅</div>
+      <h3 id="doneTitle">Pedido confirmado!</h3>
+      <p>Apresenta este código no balcão.</p>
+      <div class="code" id="code">H3-000</div>
+      <div class="summary" id="summary"></div>
+      <div class="actions">
+        <button class="ghost" id="copy">Copiar código</button>
+        <button class="ghost" id="print">Imprimir</button>
+        <button class="primary" id="again">Novo pedido</button>
       </div>
-      <button class="btn-checkout" onclick="finalizarPedido()">Finalizar Pedido</button>
     </div>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const produtos = [
-      { id: 1, nome: "h3 Champignon", desc: "Hambúrguer 200g com molho de cogumelos frescos, arroz thai e batatas.", preco: 9.25 },
-      { id: 2, nome: "h3 Tuga", desc: "Hambúrguer 200g com ovo estrelado, molho especial e batatas fritas.", preco: 9.25 },
-      { id: 3, nome: "h3 Cheese", desc: "Hambúrguer 200g gratinado com queijo cheddar e acompanhamento à escolha.", preco: 8.95 },
-      { id: 4, nome: "h3 Carbonara", desc: "Hambúrguer 200g com molho carbonara cremoso e bacon crocante.", preco: 9.50 },
-      { id: 5, nome: "h3 Benedict", desc: "Hambúrguer 200g com espinafres salteados, ovo escalfado e molho holandês.", preco: 9.75 },
-      { id: 6, nome: "Limonada h3", desc: "Limonada natural fresca (40cl).", preco: 2.50 }
+      { id: 1, nome: "h3 Champignon", desc: "Hambúrguer 200g com molho de cogumelos frescos, arroz thai e batatas.", preco: 9.25, cat: "burguer", emoji: "🍄" },
+      { id: 2, nome: "h3 Tuga", desc: "Hambúrguer 200g com ovo estrelado, molho especial e batatas fritas.", preco: 9.25, cat: "burguer", emoji: "🍳" },
+      { id: 3, nome: "h3 Cheese", desc: "Hambúrguer 200g gratinado com queijo cheddar e acompanhamento à escolha.", preco: 8.95, cat: "burguer", emoji: "🧀" },
+      { id: 4, nome: "h3 Carbonara", desc: "Hambúrguer 200g com molho carbonara cremoso e bacon crocante.", preco: 9.50, cat: "burguer", emoji: "🥓" },
+      { id: 5, nome: "h3 Benedict", desc: "Hambúrguer 200g com espinafres salteados, ovo escalfado e molho holandês.", preco: 9.75, cat: "burguer", emoji: "🥬" },
+      { id: 6, nome: "Limonada h3", desc: "Limonada natural fresca (40cl).", preco: 2.50, cat: "bebida", emoji: "🍋" }
     ];
 
-    let carrinho = [];
+    const filtros = [
+      { id: "todos", nome: "Todos" },
+      { id: "burguer", nome: "Hambúrgueres" },
+      { id: "bebida", nome: "Bebidas" }
+    ];
 
-    const grid = document.getElementById('menu-grid');
-    produtos.forEach(p => {
-      grid.innerHTML += `
-        <div class="card">
-          <div>
-            <h3>${p.nome}</h3>
-            <p>${p.desc}</p>
-          </div>
-          <div>
-            <div class="price">${p.preco.toFixed(2)} €</div>
-            <button class="btn-add" onclick="adicionar(${p.id})">Adicionar +</button>
-          </div>
-        </div>
-      `;
-    });
+    const formatar = n => new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR" }).format(n);
+    const grid = document.getElementById("grid");
+    const filters = document.getElementById("filters");
+    const items = document.getElementById("items");
+    const totalEl = document.getElementById("total");
+    const checkout = document.getElementById("checkout");
+    const overlay = document.getElementById("overlay");
+    const toastEl = document.getElementById("toast");
+
+    let filtro = "todos";
+    let carrinho = {};
+    try { carrinho = JSON.parse(localStorage.getItem("h3_cart") || "{}"); } catch (e) { carrinho = {}; }
+
+    function toast(txt) {
+      toastEl.textContent = txt;
+      toastEl.classList.add("on");
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(() => toastEl.classList.remove("on"), 1800);
+    }
+
+    function guardar() {
+      try { localStorage.setItem("h3_cart", JSON.stringify(carrinho)); } catch (e) {}
+    }
+
+    function renderFiltros() {
+      filters.innerHTML = "";
+      filtros.forEach(f => {
+        const b = document.createElement("button");
+        b.className = "chip" + (f.id === filtro ? " on" : "");
+        b.textContent = f.nome;
+        b.setAttribute("aria-pressed", f.id === filtro);
+        b.onclick = () => { filtro = f.id; renderFiltros(); renderMenu(); };
+        filters.appendChild(b);
+      });
+    }
+
+    function renderMenu() {
+      grid.innerHTML = "";
+      produtos.filter(p => filtro === "todos" || p.cat === filtro).forEach(p => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML =
+          '<div class="emoji" aria-hidden="true">' + p.emoji + '</div>' +
+          '<h2>' + p.nome + '</h2>' +
+          '<p>' + p.desc + '</p>' +
+          '<div class="card-foot"><span class="price">' + formatar(p.preco) + '</span>' +
+          '<button class="add" type="button">Adicionar +</button></div>';
+        card.querySelector(".add").onclick = () => adicionar(p.id);
+        grid.appendChild(card);
+      });
+    }
+
+    function entradas() {
+      return produtos.filter(p => carrinho[p.id] > 0).map(p => ({ ...p, qtd: carrinho[p.id] }));
+    }
 
     function adicionar(id) {
-      const item = produtos.find(p => p.id === id);
-      carrinho.push(item);
-      atualizarCarrinho();
+      carrinho[id] = (carrinho[id] || 0) + 1;
+      guardar(); renderCarrinho(); toast("Adicionado ao pedido");
     }
 
-    function remover(index) {
-      carrinho.splice(index, 1);
-      atualizarCarrinho();
+    function mudar(id, delta) {
+      carrinho[id] = (carrinho[id] || 0) + delta;
+      if (carrinho[id] <= 0) delete carrinho[id];
+      guardar(); renderCarrinho();
     }
 
-    function atualizarCarrinho() {
-      const container = document.getElementById('cart-items');
-      const totalEl = document.getElementById('total-price');
-      if (carrinho.length === 0) {
-        container.innerHTML = '<p style="color: #888;">Ainda não adicionaste nenhum menu.</p>';
-        totalEl.innerText = '0.00 €';
-        return;
+    function renderCarrinho() {
+      const linhas = entradas();
+      items.innerHTML = "";
+      if (!linhas.length) {
+        items.innerHTML = '<div class="empty">Ainda não adicionaste nada.<br>O teu pedido aparece aqui.</div>';
+      } else {
+        linhas.forEach(p => {
+          const div = document.createElement("div");
+          div.className = "line";
+          div.innerHTML =
+            '<span class="name">' + p.nome + '<small>' + formatar(p.preco) + ' cada</small></span>' +
+            '<span class="qty"><button type="button" aria-label="Retirar ' + p.nome + '">−</button>' +
+            '<span>' + p.qtd + '</span><button type="button" aria-label="Adicionar ' + p.nome + '">+</button></span>' +
+            '<button class="remove" type="button" aria-label="Remover ' + p.nome + '">✕</button>';
+          const botoes = div.querySelectorAll("button");
+          botoes[0].onclick = () => mudar(p.id, -1);
+          botoes[1].onclick = () => mudar(p.id, 1);
+          botoes[2].onclick = () => { delete carrinho[p.id]; guardar(); renderCarrinho(); };
+          items.appendChild(div);
+        });
       }
-      container.innerHTML = '';
-      let total = 0;
-      carrinho.forEach((item, idx) => {
-        total += item.preco;
-        container.innerHTML += `
-          <div class="cart-item">
-            <span>${item.nome}</span>
-            <span>${item.preco.toFixed(2)} € <button onclick="remover(${idx})" style="background:none;border:none;color:#ff5252;cursor:pointer;margin-left:8px;">✕</button></span>
-          </div>
-        `;
-      });
-      totalEl.innerText = total.toFixed(2) + ' €';
+      const total = linhas.reduce((s, p) => s + p.preco * p.qtd, 0);
+      totalEl.textContent = formatar(total);
+      checkout.disabled = !linhas.length;
     }
 
-    function finalizarPedido() {
-      if (carrinho.length === 0) return alert("Adicione pelo menos um item ao pedido!");
-      const senha = Math.floor(100 + Math.random() * 900);
-      alert(`Pedido confirmado! A sua senha H3 é: #${senha}`);
-      carrinho = [];
-      atualizarCarrinho();
+    function finalizar() {
+      const linhas = entradas();
+      if (!linhas.length) return;
+      const codigo = "H3-" + String(Math.floor(100 + Math.random() * 900));
+      document.getElementById("code").textContent = codigo;
+      document.getElementById("summary").innerHTML = linhas
+        .map(p => '<div><span>' + p.qtd + ' × ' + p.nome + '</span><span>' + formatar(p.preco * p.qtd) + '</span></div>')
+        .join("") + '<div><b>Total</b><b>' + formatar(linhas.reduce((s, p) => s + p.preco * p.qtd, 0)) + '</b></div>';
+      overlay.classList.add("on");
+      document.getElementById("again").focus();
     }
+
+    function limpar() {
+      carrinho = {}; guardar(); renderCarrinho(); overlay.classList.remove("on");
+    }
+
+    checkout.onclick = finalizar;
+    document.getElementById("again").onclick = limpar;
+    document.getElementById("print").onclick = () => window.print();
+    document.getElementById("copy").onclick = async () => {
+      const c = document.getElementById("code").textContent;
+      try { await navigator.clipboard.writeText(c); toast("Código copiado"); }
+      catch (e) { toast("Copia manual: " + c); }
+    };
+    overlay.onclick = e => { if (e.target === overlay) overlay.classList.remove("on"); };
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && overlay.classList.contains("on")) overlay.classList.remove("on");
+    });
+
+    renderFiltros(); renderMenu(); renderCarrinho();
   </script>
 </body>
 </html>
